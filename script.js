@@ -13,14 +13,15 @@ document.querySelectorAll("[data-discord]").forEach(a => {
   rs(); addEventListener("resize", rs);
   const mk = () => ({ x: Math.random() * w, y: h + 10, r: Math.random() * 2 + .4, v: Math.random() * .8 + .25, d: Math.random() * 2 - 1, a: Math.random() * .7 + .2 });
   for (let i = 0; i < 70; i++) { const p = mk(); p.y = Math.random() * h; ps.push(p); }
-  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Embers are ambient and low-contrast, so they keep drifting under reduced-motion, just calmer.
+  const calm = matchMedia("(prefers-reduced-motion: reduce)").matches ? .35 : 1;
   (function draw() {
     x.clearRect(0, 0, w, h);
     x.strokeStyle = "rgba(255,120,0,.045)"; x.lineWidth = 1;
     for (let i = 0; i < w; i += 60) { x.beginPath(); x.moveTo(i, 0); x.lineTo(i, h); x.stroke(); }
     for (let j = 0; j < h; j += 60) { x.beginPath(); x.moveTo(0, j); x.lineTo(w, j); x.stroke(); }
     ps.forEach((p, i) => {
-      if (!reduce) { p.y -= p.v; p.x += Math.sin(p.y / 40) * .3 + p.d * .15; }
+      p.y -= p.v * calm; p.x += (Math.sin(p.y / 40) * .3 + p.d * .15) * calm;
       if (p.y < -10) ps[i] = mk();
       x.beginPath(); x.arc(p.x, p.y, p.r, 0, 7);
       x.fillStyle = `rgba(255,${120 + p.r * 30 | 0},20,${p.a})`;
