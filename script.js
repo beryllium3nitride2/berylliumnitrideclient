@@ -1,5 +1,5 @@
 // Set your Discord invite here. Every "Download" button uses it.
-const DISCORD_URL = "https://discord.gg/YOUR-INVITE";
+const DISCORD_URL = "https://discord.gg/BaUfXQqwbQ";
 
 document.querySelectorAll("[data-discord]").forEach(a => {
   a.href = DISCORD_URL; a.target = "_blank"; a.rel = "noopener";
